@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Component from "@/components/login-btn";
-import Providers from "@/components/session-provider";
+// import Component from "@/components/login-btn";
+import Providers from "@/components/providers";
+// import Nav from "@/components/layouts/nav/nav";
+import Header from "@/components/layouts/header/header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,12 +27,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased px-3 pt-4`}
       >
+        {/* Providers component includes all providers of the website */}
         <Providers>
-          <Component />
+          {/* <Nav /> */}
+          <Header />
+          {/* <Component /> */}
           {children}
         </Providers>
       </body>

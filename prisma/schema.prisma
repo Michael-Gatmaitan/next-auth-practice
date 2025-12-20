@@ -1,4 +1,3 @@
-// This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
@@ -27,7 +26,8 @@ model User {
   sessions Session[]
 
   // Your own relations
-  posts Post[]
+  programs    Program[]
+  workoutLogs WorkoutLog[]
 }
 
 model Account {
@@ -70,12 +70,72 @@ model VerificationToken {
 // Your application model
 // ---------------------------------------------------------
 
-model Post {
-  id        Int     @id @default(autoincrement())
-  title     String
-  content   String?
-  published Boolean @default(false)
+// 2. Program Model (e.g., "Push/Pull/Legs Split")
+model Program {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  name        String // e.g., "Advanced Hypertrophy"
+  description String?
+  routines    Routine[]
+  isActive    Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+}
 
-  authorId String
-  author   User   @relation(fields: [authorId], references: [id])
+// 3. Routine Model (e.g., "Push Day")
+model Routine {
+  id               String            @id @default(cuid())
+  programId        String
+  program          Program           @relation(fields: [programId], references: [id])
+  name             String // e.g., "Push Day"
+  routineExercises RoutineExercise[]
+  workoutLogs      WorkoutLog[]
+}
+
+// 4. Global Exercise Library
+model Exercise {
+  id               String            @id @default(cuid())
+  name             String            @unique // e.g., "Bench Press"
+  muscleGroup      String // e.g., "Chest"
+  equipment        String // e.g., "Barbell"
+  routineExercises RoutineExercise[]
+  setLogs          SetLog[]
+}
+
+// 5. Join table for Routine & Exercise (The Template)
+model RoutineExercise {
+  id         String   @id @default(cuid())
+  routineId  String
+  routine    Routine  @relation(fields: [routineId], references: [id])
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id])
+  order      Int // To keep exercises in a specific sequence
+  targetSets Int?
+  targetReps String? // e.g., "8-12"
+}
+
+// 6. Workout Log (The actual session performed)
+model WorkoutLog {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  routineId String
+  routine   Routine  @relation(fields: [routineId], references: [id])
+  date      DateTime @default(now())
+  duration  Int? // Duration in minutes
+  notes     String?
+  setLogs   SetLog[]
+}
+
+// 7. Set Log (Individual performance)
+model SetLog {
+  id           String     @id @default(cuid())
+  workoutLogId String
+  workoutLog   WorkoutLog @relation(fields: [workoutLogId], references: [id])
+  exerciseId   String
+  exercise     Exercise   @relation(fields: [exerciseId], references: [id])
+  weight       Float // Weight used
+  reps         Int // Reps performed
+  setNumber    Int // 1st set, 2nd set, etc.
+  isCompleted  Boolean    @default(true)
 }
