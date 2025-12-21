@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import Link from "next/link";
 
 const UserAvatar = () => {
   const { data: session, status } = useSession()
@@ -41,11 +42,15 @@ const UserAvatar = () => {
             </p>
           </div>
 
-          <Button>Edit Profile</Button>
+          <Button asChild>
+            <Link href="/profile">
+              Go to profile
+            </Link>
+          </Button>
 
         </div>
       </PopoverContent>
-    </Popover>
+    </Popover >
   )
 }
 

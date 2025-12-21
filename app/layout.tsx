@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Nunito } from "next/font/google";
 import "./globals.css";
 // import Component from "@/components/login-btn";
 import Providers from "@/components/providers";
 // import Nav from "@/components/layouts/nav/nav";
 import Header from "@/components/layouts/header/header";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const nunito = Nunito({
+  variable: "--font-nunito",
   subsets: ["latin"],
 });
 
@@ -29,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased px-3 pt-4`}
+        className={`${archivo.variable} ${nunito.className} font-sans antialiased px-3 pt-4`}
       >
         {/* Providers component includes all providers of the website */}
         <Providers>
