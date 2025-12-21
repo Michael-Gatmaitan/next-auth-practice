@@ -12,7 +12,7 @@ export default auth(async function middleware(request: NextRequest) {
   // Exclude login page and auth API routes from middleware check
   const { pathname } = request.nextUrl;
 
-  if (pathname.startsWith("/login") || pathname.startsWith("/api/auth")) {
+  if (pathname.startsWith("/signin") || pathname.startsWith("/api/auth")) {
     return NextResponse.next();
   }
 
@@ -21,7 +21,7 @@ export default auth(async function middleware(request: NextRequest) {
 
   // If not authenticated, redirect to login
   if (!session) {
-    const loginUrl = new URL("/login", request.url);
+    const loginUrl = new URL("/signin", request.url);
     return NextResponse.redirect(loginUrl);
   }
 

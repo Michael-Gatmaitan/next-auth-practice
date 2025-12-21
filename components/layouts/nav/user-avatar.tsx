@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import Link from "next/link";
+import { SignOut } from "@/components/signout-btn";
 
 const UserAvatar = () => {
   const { data: session, status } = useSession()
@@ -36,17 +37,18 @@ const UserAvatar = () => {
       <PopoverContent className="mr-3">
         <div className="grid gap-4">
           <div className="space-y-2">
-            <h4 className="leading-none font-medium">Dimensions</h4>
-            <p className="text-muted-foreground text-sm">
-              Set the dimensions for the layer.
+            <h4 className="leading-none font-medium">Menu</h4>
+            <p className="text-muted-foreground opacity-65 text-sm">
+              Profile, Dashboard, and Metrics
             </p>
           </div>
 
-          <Button asChild>
+          {/* <Button asChild>
             <Link href="/profile">
               Go to profile
             </Link>
-          </Button>
+          </Button> */}
+          <SignOut />
 
         </div>
       </PopoverContent>
