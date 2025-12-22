@@ -5,6 +5,7 @@ import "./globals.css";
 import Providers from "@/components/providers";
 // import Nav from "@/components/layouts/nav/nav";
 import Header from "@/components/layouts/header/header";
+import { Toaster } from "sonner";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -38,6 +39,7 @@ export default function RootLayout({
           {/* <Component /> */}
           {children}
         </Providers>
+        <Toaster />
       </body>
     </html>
   );

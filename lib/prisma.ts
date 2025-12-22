@@ -14,7 +14,17 @@ const prisma =
   globalForPrisma.prisma ||
   new PrismaClient({
     adapter,
-  }).$extends(withAccelerate());
+  }).$extends({
+    // query :{
+    //   program: {
+    //     create({ args, query }) {
+    //     args.data = createProgramSchema.parse(args.data)
+    //     return query(args)
+    //   },
+    //   }
+    // },
+    ...withAccelerate(),
+  });
 
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
 

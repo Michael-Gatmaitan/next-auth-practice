@@ -1,6 +1,5 @@
 import { auth } from '@/lib/auth';
 import UserAvatar from '../nav/user-avatar'
-import { SignOut } from '@/components/signout-btn';
 
 const Header = async () => {
   const session = await auth();
