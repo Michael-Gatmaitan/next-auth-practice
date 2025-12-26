@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { SignOut } from "@/components/signout-btn";
+import ThemeToggle from "@/components/theme-toggle";
 
 const UserAvatar = () => {
   const { data: session, status } = useSession()
@@ -37,6 +38,13 @@ const UserAvatar = () => {
             <p className="text-muted-foreground opacity-65 text-sm">
               Profile, Dashboard, and Metrics
             </p>
+
+            <div className="flex gap-2">
+              <div className="flex grow justify-between items-center">
+                <div>Theme</div>
+                <ThemeToggle />
+              </div>
+            </div>
           </div>
 
           {/* <Button asChild>

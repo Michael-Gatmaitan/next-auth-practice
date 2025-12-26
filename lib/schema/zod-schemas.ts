@@ -8,4 +8,8 @@ export const createProgramSchema = z.object({
 
 export type CreateProgramSchema = z.infer<typeof createProgramSchema>;
 
-// export const createRoutineSchema = z.object({});
+export const createRoutineSchema = z.object({
+  name: z.string().min(2, { error: "Routine title required." }),
+}) satisfies z.ZodType<Prisma.RoutineCreateWithoutProgramInput>;
+
+export type CreateRoutineSchema = z.infer<typeof createRoutineSchema>;

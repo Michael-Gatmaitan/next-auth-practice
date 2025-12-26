@@ -1,14 +1,22 @@
 import { Prisma } from "@/app/generated/prisma/client";
 import prisma from "../prisma";
 
-export default class RoutineExerciseModel {
-  async create(data: Prisma.RoutineExerciseCreateInput) {
+export type RoutineExerciseWithExercise = Prisma.RoutineExerciseGetPayload<{
+  include: { exercise: true };
+}>[];
+
+class RoutineExerciseModel {
+  async create(
+    data: Prisma.RoutineExerciseCreateInput
+  ): Promise<Prisma.RoutineExerciseGetPayload<Record<string, never>>> {
     const newRoutineExercise = await prisma.routineExercise.create({ data });
     console.log("New routineExercise created: " + newRoutineExercise);
     return newRoutineExercise;
   }
 
-  async delete(id: string) {
+  async delete(
+    id: string
+  ): Promise<Prisma.RoutineExerciseGetPayload<Record<string, never>>> {
     const deletedRoutineExercise = await prisma.routineExercise.delete({
       where: { id },
     });
@@ -16,7 +24,9 @@ export default class RoutineExerciseModel {
     return deletedRoutineExercise;
   }
 
-  async getById(id: string) {
+  async getById(id: string): Promise<Prisma.RoutineExerciseGetPayload<{
+    include: { exercise: true; routine: true };
+  }> | null> {
     const routineExercise = await prisma.routineExercise.findUnique({
       where: { id },
       include: {
@@ -28,7 +38,11 @@ export default class RoutineExerciseModel {
     return routineExercise;
   }
 
-  async getByRoutineId(routineId: string) {
+  async getByRoutineId(routineId: string): Promise<
+    Prisma.RoutineExerciseGetPayload<{
+      include: { exercise: true };
+    }>[]
+  > {
     const routineExercises = await prisma.routineExercise.findMany({
       where: { routineId },
       include: {
@@ -45,3 +59,5 @@ export default class RoutineExerciseModel {
     return routineExercises;
   }
 }
+
+export const routineExerciseModel = new RoutineExerciseModel();

@@ -1,7 +1,7 @@
 import { Prisma } from "@/app/generated/prisma/client";
 import prisma from "../prisma";
 
-export default class RoutineModel {
+class RoutineModel {
   async create(data: Prisma.RoutineCreateInput) {
     const newRoutine = await prisma.routine.create({ data });
     console.log("New routine created: " + newRoutine);
@@ -38,3 +38,5 @@ export default class RoutineModel {
     return routines;
   }
 }
+
+export const routineModel = new RoutineModel();
