@@ -22,4 +22,10 @@ export const Header3 = ({ children }: HeaderProps) => {
   )
 }
 
+export const Header4 = ({ children }: HeaderProps) => {
+  return (
+    <div className="font-bold font-archivo">{children}</div>
+  )
+}
+
 // export default headers

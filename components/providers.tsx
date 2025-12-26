@@ -1,14 +1,14 @@
-"use client"
+// "use client"
 
 import { SessionProvider } from "next-auth/react"
-import { ThemeProvider as NextThemesProvider } from "next-themes"
+import { ThemeProvider } from "@/lib/theme-provider"
 
-export default function Providers({ children, ...props }: React.ComponentProps<typeof NextThemesProvider>) {
+export default function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <NextThemesProvider {...props}>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
       <SessionProvider>
         {children}
       </SessionProvider>
-    </NextThemesProvider>
+    </ThemeProvider>
   )
 }

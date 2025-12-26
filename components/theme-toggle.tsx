@@ -10,6 +10,7 @@ export default function ThemeToggle() {
 
   function handleToggle() {
     setTheme(isDark ? "light" : "dark")
+    console.log(isDark)
   }
 
   return (
